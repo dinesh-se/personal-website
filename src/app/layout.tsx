@@ -43,7 +43,7 @@ export default function RootLayout({
 				<Header />
 				<main
 					id="main-content"
-					className="dark:text-slate-200 m-auto min-h-full max-w-7xl p-8 pb-16 pt-12"
+					className="m-auto min-h-full max-w-7xl p-8 pb-16 pt-12"
 				>
 					{children}
 				</main>

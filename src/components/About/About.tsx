@@ -10,11 +10,11 @@ export interface AboutProps {
 const About = ({ moreDetails, interests }: AboutProps) => {
 	return (
 		<section id="about" aria-label="About" className="py-16">
-			<h2 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl dark:text-stone-50">
+			<h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
 				About
 			</h2>
 			<div className="mt-8 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-				<div className="space-y-4 leading-relaxed tracking-wide text-stone-600 dark:text-stone-300">
+				<div className="space-y-4 leading-relaxed tracking-wide text-muted">
 					<RichText
 						content={moreDetails}
 						renderers={{
@@ -49,18 +49,15 @@ const Interests = ({ interests }: { interests: string[] }) => {
 
 	return (
 		<div
-			className="h-fit rounded-2xl border border-stone-200 p-6 dark:border-stone-800"
+			className="h-fit rounded-2xl border border-line bg-surface p-6"
 			aria-label="Interests"
 		>
-			<h3 className="text-sm font-semibold tracking-[0.2em] text-stone-500 uppercase dark:text-stone-400">
+			<h3 className="text-sm font-semibold tracking-[0.2em] text-muted uppercase">
 				Interests
 			</h3>
 			<ul className="mt-4 space-y-3">
 				{interests.map((interest) => (
-					<li
-						key={interest}
-						className="text-sm leading-relaxed text-stone-600 dark:text-stone-300"
-					>
+					<li key={interest} className="text-sm leading-relaxed text-muted">
 						{interest}
 					</li>
 				))}

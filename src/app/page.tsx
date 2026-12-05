@@ -102,13 +102,13 @@ export default async function Home() {
 			<Blog posts={posts} total={feed.total} />
 
 			<section id="contact" aria-label="Contact" className="py-16">
-				<h2 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl dark:text-stone-50">
+				<h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
 					Contact
 				</h2>
 				<div className="mt-8 flex flex-wrap items-center gap-6">
 					{resumeLink && (
 						<a
-							className="inline-flex items-center rounded-md bg-gradient-to-r from-sky-600 via-indigo-600 to-fuchsia-600 px-4 py-2 text-sm font-semibold text-white shadow transition hover:from-sky-500 hover:via-indigo-500 hover:to-fuchsia-500 focus:ring dark:from-sky-500 dark:via-indigo-500 dark:to-fuchsia-500"
+							className="inline-flex items-center rounded-md bg-gradient-to-r from-sky-700 via-indigo-700 to-fuchsia-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-sky-800 hover:via-indigo-800 hover:to-fuchsia-800 focus:ring focus:ring-accent/40"
 							href={resumeLink}
 							target="_blank"
 							rel="noreferrer"

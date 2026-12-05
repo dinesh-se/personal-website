@@ -11,10 +11,9 @@ import Logo from '@root/public/assets/logo.svg';
 import { Link as LinkType } from '@types';
 
 const Header = () => {
-	const linkActiveState =
-		'block sm:inline bg-stone-200 text-stone-900 dark:bg-stone-800 dark:text-stone-50';
+	const linkActiveState = 'block sm:inline bg-line text-ink';
 	const linkDefaultState =
-		'block sm:inline text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-50';
+		'block sm:inline text-muted hover:bg-line/60 hover:text-ink';
 	const otherStyleClasses = 'rounded-md px-3 py-2 text-sm font-medium';
 	const links: LinkType[] = [
 		{
@@ -72,14 +71,14 @@ const Header = () => {
 	}, [isMobileMenuOpen]);
 
 	return (
-		<nav className="site-header sticky top-0 z-40 border-b border-stone-200/60 bg-white/70 backdrop-blur dark:border-stone-800/60 dark:bg-stone-950/70">
+		<nav className="site-header sticky top-0 z-40 border-b border-line bg-page/80 backdrop-blur">
 			<div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
 				<div className="relative flex h-14 items-center justify-between">
 					<div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
 						<button
 							ref={toggleButtonRef}
 							type="button"
-							className="relative inline-flex items-center justify-center rounded-md p-2 text-stone-500 hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-stone-400 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-50 dark:focus:ring-stone-600"
+							className="relative inline-flex items-center justify-center rounded-md p-2 text-muted hover:bg-line/60 hover:text-ink focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent"
 							aria-label={
 								isMobileMenuOpen ? 'Close main menu' : 'Open main menu'
 							}
@@ -129,7 +128,7 @@ const Header = () => {
 				ref={mobileMenuRef}
 				className={clsx(
 					{ block: isMobileMenuOpen, hidden: !isMobileMenuOpen },
-					'sm:hidden border-t border-stone-200/60 bg-white/95 dark:border-stone-800/60 dark:bg-stone-950/95'
+					'sm:hidden border-t border-line bg-page/95'
 				)}
 				id="mobile-menu"
 				aria-label="Main navigation"
