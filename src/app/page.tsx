@@ -11,6 +11,8 @@ import { Blog } from '@components/Blog';
 import { Contact } from '@components/Contact';
 import { Hero } from '@components/Hero';
 
+const SITE_URL = 'https://dineshharibabu.in';
+
 export async function generateMetadata(): Promise<Metadata> {
 	// All personal metadata is sourced from the CMS (Hygraph). If the fetch
 	// fails, fall back to empty metadata rather than hardcoding personal
@@ -18,9 +20,24 @@ export async function generateMetadata(): Promise<Metadata> {
 	const userResult = await getProfile();
 	const profile = userResult.success ? userResult.data.profile : null;
 
+	const title = profile?.metaTitle || '';
+	const description = profile?.metaDescription || '';
+	const image = profile?.displayPicture?.url;
+	const images = image ? [{ url: image, alt: profile?.fullName }] : undefined;
+
 	return {
-		title: profile?.metaTitle || '',
-		description: profile?.metaDescription || '',
+		title,
+		description,
+		alternates: { canonical: SITE_URL },
+		openGraph: {
+			type: 'website',
+			url: SITE_URL,
+			siteName: title,
+			title,
+			description,
+			images,
+		},
+		twitter: { card: 'summary', title, description, images },
 		authors: profile?.metaAuthorName
 			? {
 					name: profile.metaAuthorName,
