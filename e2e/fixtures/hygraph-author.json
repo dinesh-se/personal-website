@@ -1,6 +1,6 @@
 {
 	"profile": {
-		"displayName": "Dinesh Haribabu",
+		"fullName": "Dinesh Haribabu",
 		"summary": "Frontend by trade, architect by instinct. I build fast, accessible software — and run my own AI at the edge of what's next.",
 		"interests": [
 			"Self-hosted AI — local models on a Strix Halo, because the machinery matters as much as the output",
@@ -32,6 +32,11 @@
 					}
 				]
 			}
-		}
+		},
+		"resumeLink": "https://example.com/resume",
+		"metaTitle": "Dinesh Haribabu",
+		"metaDescription": "Fixture description for end-to-end tests.",
+		"metaAuthorName": "Dinesh Haribabu",
+		"metaAuthorUrl": "https://dineshharibabu.in/"
 	}
 }

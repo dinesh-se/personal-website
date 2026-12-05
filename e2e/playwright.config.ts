@@ -5,9 +5,18 @@ export default defineConfig({
 	testDir: path.resolve(__dirname),
 	testMatch: '**/*.spec.ts',
 	webServer: {
-		command: 'npm run dev -- --port 3099',
+		// A production build with the CMS and blog APIs mocked by setup.cjs, so
+		// the suite needs no secrets and does not depend on live content.
+		command: 'npm run build && npm run start -- --port 3099',
 		port: 3099,
-		timeout: 120_000,
+		timeout: 240_000,
+		env: {
+			NODE_OPTIONS: `--require "${path.resolve(__dirname, 'setup.cjs')}"`,
+			HYGRAPH_ADMIN_ID: 'e2e',
+			HYGRAPH_USER_ID: 'e2e',
+			HYGRAPH_AUTH_TOKEN: 'e2e',
+			DEVTO_KEY: 'e2e',
+		},
 		reuseExistingServer: !process.env.CI,
 	},
 	testIgnore: [

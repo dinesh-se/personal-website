@@ -18,5 +18,15 @@
 		"comments_count": 8,
 		"public_reactions_count": 85,
 		"page_views_count": 950
+	},
+	{
+		"id": 12347,
+		"title": "Accessible Components from the Ground Up",
+		"description": "Practical patterns for building interfaces that work for everyone.",
+		"published_at": "2026-05-20T09:00:00Z",
+		"url": "https://dev.to/dinesh-se/accessible-components-from-the-ground-up",
+		"comments_count": 4,
+		"public_reactions_count": 40,
+		"page_views_count": 500
 	}
 ]

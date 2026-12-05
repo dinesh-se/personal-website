@@ -80,7 +80,7 @@ test.describe('T-002 — Home Page Date Rendering & Runtime Health', () => {
 			.getByRole('link', { name: 'About' })
 			.first()
 			.click();
-		await expect(page.locator('#about')).toBeInViewport();
+		await expect(page.locator('#about:visible')).toBeInViewport();
 
 		// Click Writing anchor
 		await page
@@ -88,7 +88,7 @@ test.describe('T-002 — Home Page Date Rendering & Runtime Health', () => {
 			.getByRole('link', { name: 'Writing' })
 			.first()
 			.click();
-		await expect(page.locator('#writing')).toBeInViewport();
+		await expect(page.locator('#writing:visible')).toBeInViewport();
 
 		// Click Contact anchor
 		await page
@@ -96,6 +96,6 @@ test.describe('T-002 — Home Page Date Rendering & Runtime Health', () => {
 			.getByRole('link', { name: 'Contact' })
 			.first()
 			.click();
-		await expect(page.locator('#contact')).toBeInViewport();
+		await expect(page.locator('#contact:visible')).toBeInViewport();
 	});
 });

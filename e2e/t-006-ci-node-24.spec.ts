@@ -102,13 +102,13 @@ test.describe('T-006 — Update CI Workflow to Node 24', () => {
 		const nav = page.getByRole('navigation');
 
 		await nav.getByRole('link', { name: 'About' }).first().click();
-		await expect(page.locator('#about')).toBeInViewport();
+		await expect(page.locator('#about:visible')).toBeInViewport();
 
 		await nav.getByRole('link', { name: 'Writing' }).first().click();
-		await expect(page.locator('#writing')).toBeInViewport();
+		await expect(page.locator('#writing:visible')).toBeInViewport();
 
 		await nav.getByRole('link', { name: 'Contact' }).first().click();
-		await expect(page.locator('#contact')).toBeInViewport();
+		await expect(page.locator('#contact:visible')).toBeInViewport();
 
 		expect(errors).toEqual([]);
 	});
