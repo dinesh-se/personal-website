@@ -1,5 +1,9 @@
 import { expect, test } from '@playwright/test';
 
+// --color-page in src/styles/globals.css
+const LIGHT_PAGE = 'rgb(248, 250, 252)';
+const DARK_PAGE = 'rgb(11, 17, 32)';
+
 test.describe('T-001: System-Driven Dark Mode (No Manual Toggle)', () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto('/');
@@ -28,7 +32,7 @@ test.describe('T-001: System-Driven Dark Mode (No Manual Toggle)', () => {
 		const bodyBg = await page.evaluate(
 			() => getComputedStyle(document.body).backgroundColor
 		);
-		expect(bodyBg).toContain('0, 0, 0');
+		expect(bodyBg).toBe(DARK_PAGE);
 	});
 
 	test('page renders light background when system prefers light', async ({
@@ -42,7 +46,7 @@ test.describe('T-001: System-Driven Dark Mode (No Manual Toggle)', () => {
 		const bodyBg = await page.evaluate(
 			() => getComputedStyle(document.body).backgroundColor
 		);
-		expect(bodyBg).not.toContain('0, 0, 0');
+		expect(bodyBg).toBe(LIGHT_PAGE);
 	});
 
 	test('theme has no user-facing override — localStorage plays no role', async ({
@@ -58,6 +62,6 @@ test.describe('T-001: System-Driven Dark Mode (No Manual Toggle)', () => {
 		const bodyBg = await page.evaluate(
 			() => getComputedStyle(document.body).backgroundColor
 		);
-		expect(bodyBg).not.toContain('0, 0, 0');
+		expect(bodyBg).toBe(LIGHT_PAGE);
 	});
 });

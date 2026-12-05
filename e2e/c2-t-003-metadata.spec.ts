@@ -140,13 +140,13 @@ test.describe('C2-T-003 — generateMetadata Migration', () => {
 		const headerNav = page.locator('nav').first();
 
 		await headerNav.getByRole('link', { name: 'About' }).click();
-		await expect(page.locator('#about')).toBeInViewport();
+		await expect(page.locator('#about:visible')).toBeInViewport();
 
 		await headerNav.getByRole('link', { name: 'Writing' }).click();
-		await expect(page.locator('#writing')).toBeInViewport();
+		await expect(page.locator('#writing:visible')).toBeInViewport();
 
 		await headerNav.getByRole('link', { name: 'Contact' }).click();
-		await expect(page.locator('#contact')).toBeInViewport();
+		await expect(page.locator('#contact:visible')).toBeInViewport();
 	});
 
 	/**
@@ -160,6 +160,6 @@ test.describe('C2-T-003 — generateMetadata Migration', () => {
 		const footer = page.locator('footer');
 
 		await footer.getByRole('link', { name: 'About' }).click();
-		await expect(page.locator('#about')).toBeInViewport();
+		await expect(page.locator('#about:visible')).toBeInViewport();
 	});
 });

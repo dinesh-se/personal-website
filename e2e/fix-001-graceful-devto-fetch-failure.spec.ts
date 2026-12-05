@@ -20,7 +20,14 @@ test.describe('FIX-001 — Graceful Dev.to API Fetch Failure', () => {
 	test('home page renders gracefully without crashing', async ({ page }) => {
 		const consoleErrors: string[] = [];
 		page.on('console', (msg) => {
-			if (msg.type() === 'error') {
+			// Ignored: Vercel Analytics' script only exists on Vercel, and the
+			// fixture profile picture does not exist upstream.
+			if (
+				msg.type() === 'error' &&
+				!/\/_vercel\/insights\/|\/_next\/image\?url=.*abc123/.test(
+					msg.location().url
+				)
+			) {
 				consoleErrors.push(msg.text());
 			}
 		});

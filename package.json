@@ -13,7 +13,7 @@
 		"test:watch": "jest --watch",
 		"a11y:audit": "axe --exit http://localhost:3099",
 		"typecheck": "tsc --noEmit",
-		"release": "release-it"
+		"test:e2e": "playwright test"
 	},
 	"dependencies": {
 		"@heroicons/react": "^2.2.0",

@@ -47,24 +47,22 @@ Config moves to CSS and the PostCSS plugin changes. Affects the theme tokens in 
 ## Housekeeping
 
 - Remove the `glob` / `minimatch` overrides in `package.json` once upstream packages depend on fixed versions.
-- The `release` script calls `release-it`, which is not a dependency. Add it or delete the script.
 - Add `engines.node` (24.x) to `package.json`. With the overrides, `npm ci` needs npm 11; npm 10 rejects the lockfile.
-- Repair the E2E baseline: 39 of 150 specs fail on `main` (observed causes include stale CMS fixtures such as `displayName` and no `metaTitle`, and pre-redesign colour expectations).
 
 ## Testing
 
 No new modules are added, so the existing tests and fixtures (`jest.setup.ts`, `__mocks__`, `e2e/fixtures`) are the base.
 
-| Level                                  | Command                                                                                                                                      | Pass criteria                                                                                                                       |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Unit                                   | `npm test`                                                                                                                                   | all suites pass; snapshot changes reviewed one by one                                                                               |
-| Coverage                               | `npx jest --coverage`                                                                                                                        | no drop against `main`                                                                                                              |
-| Static                                 | `npm run lint && npm run typecheck && npm run build`                                                                                         | zero errors (build first on a clean checkout)                                                                                       |
-| Audit                                  | `npm audit`                                                                                                                                  | 0 vulnerabilities                                                                                                                   |
-| Integration                            | `next start`, then check `/`, the four legacy redirects, `/sitemap.xml`, `/robots.txt`, `/api/articles/me/published`, one `/_next/image` URL | expected status codes                                                                                                               |
-| Failure paths                          | covered by `src/api/__tests__` (CMS and blog fetch failures, empty data)                                                                     | pass                                                                                                                                |
-| End to end                             | Playwright on the Pavilion, never the Beelink, against a production build with `e2e/setup.cjs` preloaded                                     | no new failures against a baseline run on `main`. `pavilion-e2e` cannot be used as is: it installs with pnpm and this repo uses npm |
-| Visual (phases 3, 4 and react updates) | headless screenshots, light/dark, desktop/mobile                                                                                             | reviewed and approved                                                                                                               |
-| Deploy                                 | Vercel preview, then production checks after merge                                                                                           | same results as integration                                                                                                         |
+| Level                                  | Command                                                                                                                                      | Pass criteria                                         |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Unit                                   | `npm test`                                                                                                                                   | all suites pass; snapshot changes reviewed one by one |
+| Coverage                               | `npx jest --coverage`                                                                                                                        | no drop against `main`                                |
+| Static                                 | `npm run lint && npm run typecheck && npm run build`                                                                                         | zero errors (build first on a clean checkout)         |
+| Audit                                  | `npm audit`                                                                                                                                  | 0 vulnerabilities                                     |
+| Integration                            | `next start`, then check `/`, the four legacy redirects, `/sitemap.xml`, `/robots.txt`, `/api/articles/me/published`, one `/_next/image` URL | expected status codes                                 |
+| Failure paths                          | covered by `src/api/__tests__` (CMS and blog fetch failures, empty data)                                                                     | pass                                                  |
+| End to end                             | `npm run test:e2e` on the Pavilion, never the Beelink (production build with mocked CMS and blog APIs)                                       | all specs pass                                        |
+| Visual (phases 3, 4 and react updates) | headless screenshots, light/dark, desktop/mobile                                                                                             | reviewed and approved                                 |
+| Deploy                                 | Vercel preview, then production checks after merge                                                                                           | same results as integration                           |
 
 New tests per phase are added only where behaviour or a config contract changes (for example, rewriting `tailwind.config.test.ts` in Phase 4).

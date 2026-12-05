@@ -34,7 +34,7 @@ test.describe('Home Page — e2e smoke', () => {
 			.getByRole('link', { name: 'About' })
 			.first()
 			.click();
-		await expect(page.locator('#about')).toBeInViewport();
+		await expect(page.locator('#about:visible')).toBeInViewport();
 	});
 
 	test('should scroll to Writing section via anchor', async ({ page }) => {
@@ -43,7 +43,7 @@ test.describe('Home Page — e2e smoke', () => {
 			.getByRole('link', { name: 'Writing' })
 			.first()
 			.click();
-		await expect(page.locator('#writing')).toBeInViewport();
+		await expect(page.locator('#writing:visible')).toBeInViewport();
 	});
 
 	test('should scroll to Contact section via anchor', async ({ page }) => {
@@ -52,7 +52,7 @@ test.describe('Home Page — e2e smoke', () => {
 			.getByRole('link', { name: 'Contact' })
 			.first()
 			.click();
-		await expect(page.locator('#contact')).toBeInViewport();
+		await expect(page.locator('#contact:visible')).toBeInViewport();
 	});
 });
 
@@ -95,10 +95,10 @@ test.describe('Dark Mode', () => {
 
 		const foregroundColor = await page.evaluate(() =>
 			getComputedStyle(document.documentElement)
-				.getPropertyValue('--foreground-rgb')
+				.getPropertyValue('--color-ink')
 				.trim()
 		);
-		expect(foregroundColor).toBe('#ffffff');
+		expect(foregroundColor).toBe('226 232 240');
 	});
 });
 

@@ -21,7 +21,14 @@ test.describe('FIX-002 — Blog e2e: API interception & fallback', () => {
 	test('home page renders gracefully without crashing', async ({ page }) => {
 		const consoleErrors: string[] = [];
 		page.on('console', (msg) => {
-			if (msg.type() === 'error') {
+			// Ignored: Vercel Analytics' script only exists on Vercel, and the
+			// fixture profile picture does not exist upstream.
+			if (
+				msg.type() === 'error' &&
+				!/\/_vercel\/insights\/|\/_next\/image\?url=.*abc123/.test(
+					msg.location().url
+				)
+			) {
 				consoleErrors.push(msg.text());
 			}
 		});

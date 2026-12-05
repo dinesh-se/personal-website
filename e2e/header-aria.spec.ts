@@ -74,7 +74,7 @@ test.describe('Header ARIA Labels', () => {
 	});
 
 	test('nav links have visible text content', async ({ page }) => {
-		const headerNav = page.locator('nav.bg-gray-900');
+		const headerNav = page.locator('nav.site-header');
 		const expectedLinks = ['About', 'Writing', 'Contact'];
 		for (const label of expectedLinks) {
 			const link = headerNav.getByRole('link', { name: label });

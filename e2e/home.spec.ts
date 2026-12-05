@@ -51,7 +51,7 @@ test.describe('Home Page', () => {
 			.getByRole('link', { name: 'About' })
 			.first()
 			.click();
-		await expect(page.locator('#about')).toBeInViewport();
+		await expect(page.locator('#about:visible')).toBeInViewport();
 	});
 
 	test('should scroll to Writing via anchor link', async ({ page }) => {
@@ -60,7 +60,7 @@ test.describe('Home Page', () => {
 			.getByRole('link', { name: 'Writing' })
 			.first()
 			.click();
-		await expect(page.locator('#writing')).toBeInViewport();
+		await expect(page.locator('#writing:visible')).toBeInViewport();
 	});
 
 	test('should scroll to Contact via anchor link', async ({ page }) => {
@@ -69,7 +69,7 @@ test.describe('Home Page', () => {
 			.getByRole('link', { name: 'Contact' })
 			.first()
 			.click();
-		await expect(page.locator('#contact')).toBeInViewport();
+		await expect(page.locator('#contact:visible')).toBeInViewport();
 	});
 });
 
@@ -111,14 +111,13 @@ test.describe('Dark Mode', () => {
 		await page.emulateMedia({ colorScheme: 'dark' });
 		await page.reload();
 
-		// Verify dark mode CSS custom properties are applied
-		// --foreground-rgb switches to #ffffff in dark mode (defined in globals.css media query)
+		// --color-ink switches to the dark palette (see globals.css)
 		const foregroundColor = await page.evaluate(() =>
 			getComputedStyle(document.documentElement)
-				.getPropertyValue('--foreground-rgb')
+				.getPropertyValue('--color-ink')
 				.trim()
 		);
-		expect(foregroundColor).toBe('#ffffff');
+		expect(foregroundColor).toBe('226 232 240');
 	});
 });
 

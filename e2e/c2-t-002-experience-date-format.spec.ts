@@ -79,20 +79,20 @@ test.describe('T-002 — Home Page Runtime Health', () => {
 			.getByRole('link', { name: 'About' })
 			.first()
 			.click();
-		await expect(page.locator('#about')).toBeInViewport();
+		await expect(page.locator('#about:visible')).toBeInViewport();
 
 		await page
 			.getByRole('navigation')
 			.getByRole('link', { name: 'Writing' })
 			.first()
 			.click();
-		await expect(page.locator('#writing')).toBeInViewport();
+		await expect(page.locator('#writing:visible')).toBeInViewport();
 
 		await page
 			.getByRole('navigation')
 			.getByRole('link', { name: 'Contact' })
 			.first()
 			.click();
-		await expect(page.locator('#contact')).toBeInViewport();
+		await expect(page.locator('#contact:visible')).toBeInViewport();
 	});
 });
