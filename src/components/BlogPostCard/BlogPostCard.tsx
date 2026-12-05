@@ -19,7 +19,7 @@ const BlogPostCard: React.FC<BlogPostUI> = ({
 }) => {
 	return (
 		<div
-			className="flex w-full flex-col rounded-lg overflow-hidden border border-line bg-surface p-4 shadow-sm transition hover:border-accent hover:shadow-md"
+			className="flex w-full flex-col rounded-lg overflow-hidden border border-line bg-surface p-4 shadow-xs transition hover:border-accent hover:shadow-md"
 			data-testid="blog-post-card"
 		>
 			<Link href={url} target="_blank" className="flex flex-1 flex-col">
