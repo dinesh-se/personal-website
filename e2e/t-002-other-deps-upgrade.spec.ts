@@ -28,10 +28,17 @@ test.describe('T-002 — Upgrade All Other Direct Dependencies', () => {
 		await expect(page.locator('footer')).toBeVisible();
 	});
 
-	test('removed routes (about/blog/uses) return 404', async ({ page }) => {
-		for (const path of ['/about', '/blog', '/uses']) {
+	test('old routes redirect to the homepage', async ({ page }) => {
+		for (const [path, target] of [
+			['/about', '/#about'],
+			['/blog', '/#writing'],
+			['/projects', '/'],
+			['/uses', '/'],
+		]) {
 			const response = await page.goto(path);
-			expect(response?.status()).toBe(404);
+			expect(response?.status()).toBe(200);
+			const url = new URL(page.url());
+			expect(url.pathname + url.hash).toBe(target);
 		}
 	});
 

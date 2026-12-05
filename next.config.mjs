@@ -3,6 +3,15 @@
 const nextConfig = {
 	reactStrictMode: true,
 	cacheComponents: true,
+	// Routes from the old multi-page site now live as sections on the homepage.
+	async redirects() {
+		return [
+			{ source: '/about', destination: '/#about', permanent: true },
+			{ source: '/blog', destination: '/#writing', permanent: true },
+			{ source: '/projects', destination: '/', permanent: true },
+			{ source: '/uses', destination: '/', permanent: true },
+		];
+	},
 	webpack(config) {
 		config.module.rules.push({
 			test: /\.svg$/,
