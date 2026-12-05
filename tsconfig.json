@@ -24,7 +24,8 @@
 			"@root/*": ["./*"],
 			"@types": ["./src/types"]
 		},
-		"target": "ES2022"
+		"target": "ES2022",
+		"types": ["node", "jest"]
 	},
 	"include": [
 		"next-env.d.ts",
