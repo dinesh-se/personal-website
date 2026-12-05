@@ -1,38 +1,70 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss' source('../');
 
-:root {
-	--color-page: 248 250 252;
-	--color-surface: 255 255 255;
-	--color-ink: 15 23 42;
-	--color-muted: 71 85 105;
-	--color-line: 226 232 240;
-	--color-accent: 29 78 216;
-	--color-accent-hover: 30 64 175;
-	--color-accent-ink: 255 255 255;
-	--logo-filter: rgb(var(--color-ink));
-	--logo-filter-hover: rgb(var(--color-accent));
-	--social-icon-fill: rgb(var(--color-muted));
-	--social-icon-fill-hover: rgb(var(--color-accent));
+/* Theme tokens. These are the light values; dark overrides follow below.
+   `static` keeps every token in the built CSS, used by a utility or not. */
+@theme static {
+	--color-page: #f8fafc;
+	--color-surface: #ffffff;
+	--color-ink: #0f172a;
+	--color-muted: #475569;
+	--color-line: #e2e8f0;
+	--color-accent: #1d4ed8;
+	--color-accent-hover: #1e40af;
+	--color-accent-ink: #ffffff;
+}
+
+/* Pin the gradient shades and font stack to their Tailwind 3 values; the
+   Tailwind 4 defaults differ visibly. */
+@theme {
+	--font-sans:
+		ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+		'Segoe UI Symbol', 'Noto Color Emoji';
+
+	--color-sky-400: #38bdf8;
+	--color-sky-600: #0284c7;
+	--color-sky-700: #0369a1;
+	--color-sky-800: #075985;
+	--color-indigo-400: #818cf8;
+	--color-indigo-600: #4f46e5;
+	--color-indigo-700: #4338ca;
+	--color-indigo-800: #3730a3;
+	--color-fuchsia-400: #e879f9;
+	--color-fuchsia-600: #c026d3;
+	--color-fuchsia-700: #a21caf;
+	--color-fuchsia-800: #86198f;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--color-page: 11 17 32;
-		--color-surface: 17 26 46;
-		--color-ink: 226 232 240;
-		--color-muted: 148 163 184;
-		--color-line: 35 48 73;
-		--color-accent: 96 165 250;
-		--color-accent-hover: 147 197 253;
-		--color-accent-ink: 11 17 32;
+		--color-page: #0b1120;
+		--color-surface: #111a2e;
+		--color-ink: #e2e8f0;
+		--color-muted: #94a3b8;
+		--color-line: #233049;
+		--color-accent: #60a5fa;
+		--color-accent-hover: #93c5fd;
+		--color-accent-ink: #0b1120;
 	}
 }
 
+@layer base {
+	/* Tailwind 4 leaves buttons with the default cursor. */
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
+		cursor: pointer;
+	}
+}
+
+:root {
+	--logo-filter: var(--color-ink);
+	--logo-filter-hover: var(--color-accent);
+	--social-icon-fill: var(--color-muted);
+	--social-icon-fill-hover: var(--color-accent);
+}
+
 body {
-	color: rgb(var(--color-ink));
-	background: rgb(var(--color-page));
+	color: var(--color-ink);
+	background: var(--color-page);
 }
 
 .svg-icon {
@@ -83,11 +115,5 @@ section[id],
 }
 
 .skip-nav {
-	@apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink;
-}
-
-@layer utilities {
-	.text-balance {
-		text-wrap: balance;
-	}
+	@apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink;
 }

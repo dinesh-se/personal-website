@@ -32,10 +32,14 @@ One PR per phase, in order. Rollback for any phase: revert its squash commit.
 | @testing-library/jest-dom | 7.0.1 to 8.0.0      | The only breaking change drops Vitest below 5; this repo uses Jest.                            |
 | @types/node               | 26 to ^24 (24.19.4) | Downgraded on purpose: types match the Node 24 runtime, now declared in `engines.node`.        |
 
-## Phase 4: Tailwind CSS 3.4 to 4 (separate project)
+## Phase 4: Tailwind CSS 3.4 to 4 (done)
 
-Config moves to CSS and the PostCSS plugin changes. Affects the theme tokens in `tailwind.config.ts`,
-`tailwind.config.test.ts` and `src/styles/globals.css`. Needs light/dark, desktop/mobile screenshot comparison.
+`tailwindcss` 4.3.5 with `@tailwindcss/postcss`; `autoprefixer` and `tailwind.config.ts` are removed.
+
+- The theme lives in `src/styles/globals.css`; `src/styles/globals.test.ts` checks the light and dark tokens.
+- Gradient shades and the font stack are pinned to their Tailwind 3 values, and gradients interpolate in sRGB.
+- `hover:` styles now apply only on devices that can hover.
+- Browser support is Safari 16.4+, Chrome 111+ and Firefox 128+.
 
 ## On hold
 
@@ -65,4 +69,4 @@ No new modules are added, so the existing tests and fixtures (`jest.setup.ts`, `
 | Visual (phases 3, 4 and react updates) | headless screenshots, light/dark, desktop/mobile                                                                                             | reviewed and approved                                 |
 | Deploy                                 | Vercel preview, then production checks after merge                                                                                           | same results as integration                           |
 
-New tests per phase are added only where behaviour or a config contract changes (for example, rewriting `tailwind.config.test.ts` in Phase 4).
+New tests per phase are added only where behaviour or a config contract changes (for example, replacing the Tailwind config test with a theme test in Phase 4).

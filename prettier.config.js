@@ -10,7 +10,7 @@ module.exports = {
 	singleQuote: true,
 	tabWidth: 2,
 	trailingComma: 'es5',
-	tailwindConfig: './tailwind.config.ts',
+	tailwindStylesheet: './src/styles/globals.css',
 	useTabs: true,
 	importOrder: [
 		'<THIRD_PARTY_MODULES>',

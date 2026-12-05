@@ -98,7 +98,7 @@ test.describe('Dark Mode', () => {
 				.getPropertyValue('--color-ink')
 				.trim()
 		);
-		expect(foregroundColor).toBe('226 232 240');
+		expect(foregroundColor).toBe('#e2e8f0');
 	});
 });
 

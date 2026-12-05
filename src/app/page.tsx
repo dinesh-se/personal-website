@@ -108,7 +108,7 @@ export default async function Home() {
 				<div className="mt-8 flex flex-wrap items-center gap-6">
 					{resumeLink && (
 						<a
-							className="inline-flex items-center rounded-md bg-gradient-to-r from-sky-700 via-indigo-700 to-fuchsia-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-sky-800 hover:via-indigo-800 hover:to-fuchsia-800 focus:ring focus:ring-accent/40"
+							className="inline-flex items-center rounded-md bg-linear-to-r/srgb from-sky-700 via-indigo-700 to-fuchsia-700 px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:from-sky-800 hover:via-indigo-800 hover:to-fuchsia-800 focus:ring-3 focus:ring-accent/40"
 							href={resumeLink}
 							target="_blank"
 							rel="noreferrer"

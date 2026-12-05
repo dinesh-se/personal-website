@@ -18,7 +18,7 @@ const Hero = ({ displayPictureUrl, name, summary }: HeroProps) => {
 					Hello, I am
 				</p>
 				<h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">
-					<span className="bg-gradient-to-r from-sky-600 via-indigo-600 to-fuchsia-600 bg-clip-text text-transparent dark:from-sky-400 dark:via-indigo-400 dark:to-fuchsia-400">
+					<span className="bg-linear-to-r/srgb from-sky-600 via-indigo-600 to-fuchsia-600 bg-clip-text text-transparent dark:from-sky-400 dark:via-indigo-400 dark:to-fuchsia-400">
 						{name}
 					</span>
 				</h1>
@@ -27,7 +27,7 @@ const Hero = ({ displayPictureUrl, name, summary }: HeroProps) => {
 				</p>
 			</div>
 			{displayPictureUrl && (
-				<div className="mx-auto rounded-[19px] bg-gradient-to-br from-sky-600 via-indigo-600 to-fuchsia-600 p-[3px] dark:from-sky-400 dark:via-indigo-400 dark:to-fuchsia-400">
+				<div className="mx-auto rounded-[19px] bg-linear-to-br/srgb from-sky-600 via-indigo-600 to-fuchsia-600 p-[3px] dark:from-sky-400 dark:via-indigo-400 dark:to-fuchsia-400">
 					<div className="relative h-48 w-48 overflow-hidden rounded-2xl md:h-64 md:w-64">
 						<Image
 							src={displayPictureUrl}
