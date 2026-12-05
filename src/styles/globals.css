@@ -3,36 +3,36 @@
 @tailwind utilities;
 
 :root {
-	--primary-color: theme('colors.slate.700');
-	--foreground-rgb: var(--primary-color);
-	--background-start-rgb: 214, 219, 220;
-	--background-end-rgb: 255, 255, 255;
-	--logo-filter: var(--primary-color);
-	--logo-filter-hover: #000000;
-	--social-icon-fill: theme('colors.slate.400');
-	--social-icon-fill-hover: theme(colors.neutral.600);
+	--color-page: 248 250 252;
+	--color-surface: 255 255 255;
+	--color-ink: 15 23 42;
+	--color-muted: 71 85 105;
+	--color-line: 226 232 240;
+	--color-accent: 29 78 216;
+	--color-accent-hover: 30 64 175;
+	--color-accent-ink: 255 255 255;
+	--logo-filter: rgb(var(--color-ink));
+	--logo-filter-hover: rgb(var(--color-accent));
+	--social-icon-fill: rgb(var(--color-muted));
+	--social-icon-fill-hover: rgb(var(--color-accent));
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--primary-color: #ffffff;
-		--foreground-rgb: var(--primary-color);
-		--background-start-rgb: 0, 0, 0;
-		--background-end-rgb: 0, 0, 0;
-		--logo-filter: var(--primary-color);
-		--logo-filter-hover: theme('colors.gray.700');
-		--social-icon-fill-hover: theme('colors.slate.200');
+		--color-page: 11 17 32;
+		--color-surface: 17 26 46;
+		--color-ink: 226 232 240;
+		--color-muted: 148 163 184;
+		--color-line: 35 48 73;
+		--color-accent: 96 165 250;
+		--color-accent-hover: 147 197 253;
+		--color-accent-ink: 11 17 32;
 	}
 }
 
 body {
-	color: var(--foreground-rgb);
-	background: linear-gradient(
-			to bottom,
-			transparent,
-			rgb(var(--background-end-rgb))
-		)
-		rgb(var(--background-start-rgb));
+	color: rgb(var(--color-ink));
+	background: rgb(var(--color-page));
 }
 
 .svg-icon {
@@ -83,7 +83,7 @@ section[id],
 }
 
 .skip-nav {
-	@apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gray-900 focus:px-4 focus:py-2 focus:text-white;
+	@apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink;
 }
 
 @layer utilities {

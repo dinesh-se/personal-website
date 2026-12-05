@@ -9,6 +9,19 @@ const config: Config = {
 	darkMode: 'media',
 	theme: {
 		extend: {
+			// Theme tokens; light and dark values live in src/styles/globals.css.
+			colors: Object.fromEntries(
+				[
+					'page',
+					'surface',
+					'ink',
+					'muted',
+					'line',
+					'accent',
+					'accent-hover',
+					'accent-ink',
+				].map((name) => [name, `rgb(var(--color-${name}) / <alpha-value>)`])
+			),
 			backgroundImage: {
 				'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
 				'gradient-conic':

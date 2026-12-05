@@ -4,8 +4,7 @@ import { Link as LinkType } from '@types';
 
 const Footer = () => {
 	const linkActiveState = 'font-semibold';
-	const linkDefaultState =
-		'text-neutral-500 hover:text-slate-700 dark:hover:text-white';
+	const linkDefaultState = 'text-muted hover:text-accent';
 	const links: LinkType[] = [
 		{
 			label: 'Home',
@@ -29,8 +28,8 @@ const Footer = () => {
 		<footer
 			className="m-auto flex max-w-7xl flex-col items-center justify-between
       gap-y-4 border-t
-      border-stone-200/60 p-12 text-sm
-      sm:flex-row dark:border-stone-800/60 dark:text-slate-200"
+      border-line p-12 text-sm
+      sm:flex-row"
 		>
 			<div className="space-x-4">
 				<NavLinks
@@ -40,7 +39,7 @@ const Footer = () => {
 				/>
 			</div>
 			<a
-				className="text-sm text-zinc-500 hover:text-zinc-300 hover:underline"
+				className="text-sm text-muted hover:text-accent hover:underline"
 				href="https://creativecommons.org/publicdomain/zero/1.0/deed.en"
 			>
 				No Copyright

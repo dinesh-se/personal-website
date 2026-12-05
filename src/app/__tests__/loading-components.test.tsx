@@ -33,7 +33,9 @@ describe('Loading Components', () => {
 			const blogSection = container.querySelector('section[class*="py-16"]');
 			expect(blogSection).toBeInTheDocument();
 			// Blog post card skeletons
-			const cards = container.querySelectorAll('[class*="shadow-lg"]');
+			const cards = container.querySelectorAll(
+				'[data-testid="blog-card-skeleton"]'
+			);
 			expect(cards.length).toBe(3);
 		});
 

@@ -70,8 +70,9 @@ Components are scoped to the single-page layout. Experience, ProjectCard, Recent
 ### Styling
 
 - **Dark mode:** `prefers-color-scheme: dark` media query + Tailwind `dark:` variants (`media` strategy, unchanged)
-- **CSS custom properties:** `--primary-color`, `--foreground-rgb`, `--background-start-rgb`, `--background-end-rgb`, `--logo-filter`, `--social-icon-fill`
-- **Gradients:** Hero name (`bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-indigo-600 to-fuchsia-600`) and Download Resume button use the same sky→indigo→fuchsia gradient
+- **CSS custom properties:** theme tokens `--color-{page,surface,ink,muted,line,accent,accent-hover,accent-ink}` (exposed as Tailwind colours), plus `--logo-filter*` and `--social-icon-fill*`
+- **Palette:** slate and blue; flat page background, solid blue accent for links and hovers
+- **Gradients:** sky→indigo→fuchsia on the hero name and photo ring; deeper shades of the same on the Download Resume button for white-text contrast
 - **Smooth scroll:** `html { scroll-behavior: smooth }` in `globals.css`; anchored sections get `scroll-margin-top: 4.5rem` to offset the sticky header
 - **Responsive breakpoints:** sm (640px), lg (1024px)
 - **Typography:** Tailwind utility classes (text-3xl, text-5xl, font-extrabold, etc.)

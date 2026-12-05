@@ -14,7 +14,7 @@ const Blog = ({ posts, total }: BlogProps) => {
 
 	return (
 		<section id="writing" aria-label="Writing" className="py-16">
-			<h2 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl dark:text-stone-50">
+			<h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
 				Latest from the blog
 			</h2>
 			<div
@@ -28,7 +28,7 @@ const Blog = ({ posts, total }: BlogProps) => {
 			{total > 3 && (
 				<p className="mt-6">
 					<a
-						className="inline-block text-sm font-medium text-sky-500 hover:text-sky-600 dark:hover:text-sky-400"
+						className="inline-block text-sm font-medium text-accent hover:text-accent-hover"
 						href={DEVTO_PROFILE}
 						target="_blank"
 						rel="noreferrer"
