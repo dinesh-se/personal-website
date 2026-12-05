@@ -3,7 +3,7 @@
 Versions and peer ranges read from the npm registry on 2026-12-05. Re-check before each phase.
 One PR per phase, in order. Rollback for any phase: revert its squash commit.
 
-## Phase 1: minor and patch updates (low risk)
+## Phase 1: minor and patch updates (done, #23)
 
 | Package                                         | From             | To              |
 | ----------------------------------------------- | ---------------- | --------------- |
@@ -19,18 +19,18 @@ One PR per phase, in order. Rollback for any phase: revert its squash commit.
 | jest-environment-jsdom                          | 30.5.1           | 30.5.2          |
 | ts-jest                                         | 29.4.12          | 29.4.15         |
 
-## Phase 2: Next.js 16.5
+## Phase 2: Next.js 16.5 (done, #25)
 
-`next`, `eslint-config-next`, `@next/eslint-plugin-next`: 16.4.6 to 16.5.0 (released 2026-12-02).
-Start no earlier than mid-December, and take the newest 16.5.x patch then.
+`next`, `eslint-config-next`, `@next/eslint-plugin-next`: 16.4.6 to 16.5.0.
+`partialPrefetching: false` in `next.config.mjs` keeps the previous prefetch behaviour.
 
-## Phase 3: majors that are compatible today
+## Phase 3: majors that are compatible today (done)
 
-| Package                   | Change              | Note                                                                                                          |
-| ------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
-| typescript                | 5.9.3 to 6.0.3      | typescript-eslint and eslint-config-next require `<6.1.0`; pin `~6.0.3`. Read the 6.0 breaking changes first. |
-| @testing-library/jest-dom | 7.0.1 to 8.0.0      | Needs Node >=22. Read the changelog; matcher behaviour may differ.                                            |
-| @types/node               | 26 to ^24 (24.19.4) | Downgrade on purpose: types should match the Node 24 runtime.                                                 |
+| Package                   | Change              | Note                                                                                           |
+| ------------------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
+| typescript                | 5.9.3 to 6.0.3      | typescript-eslint requires `<6.1.0`, hence `~6.0.3`. `types` is now listed in `tsconfig.json`. |
+| @testing-library/jest-dom | 7.0.1 to 8.0.0      | The only breaking change drops Vitest below 5; this repo uses Jest.                            |
+| @types/node               | 26 to ^24 (24.19.4) | Downgraded on purpose: types match the Node 24 runtime, now declared in `engines.node`.        |
 
 ## Phase 4: Tailwind CSS 3.4 to 4 (separate project)
 
@@ -47,7 +47,7 @@ Config moves to CSS and the PostCSS plugin changes. Affects the theme tokens in 
 ## Housekeeping
 
 - Remove the `glob` / `minimatch` overrides in `package.json` once upstream packages depend on fixed versions.
-- Add `engines.node` (24.x) to `package.json`. With the overrides, `npm ci` needs npm 11; npm 10 rejects the lockfile.
+- With the overrides, `npm ci` needs npm 11 or later; npm 10 rejects the lockfile.
 
 ## Testing
 
