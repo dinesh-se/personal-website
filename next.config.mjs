@@ -3,6 +3,8 @@
 const nextConfig = {
 	reactStrictMode: true,
 	cacheComponents: true,
+	// Keep the pre-16.5 prefetch behaviour (the site is a single page).
+	partialPrefetching: false,
 	// Routes from the old multi-page site now live as sections on the homepage.
 	async redirects() {
 		return [
